@@ -6,10 +6,16 @@ import { join } from 'path'
 const delay = (t: number) => new Promise((resolve) => setTimeout(resolve, t))
 
 const router = new Router()
+router.get('/:filename', (ctx) => {
+  const htmlName = ctx.params.filename ?? 'index.html'
+  ctx.res.setHeader('content-type', `text/html; charset=utf-8`)
+  ctx.body = createReadStream(join(__dirname, `./templates/${htmlName}`))
+})
 router.get('/', (ctx) => {
   ctx.res.setHeader('content-type', `text/html; charset=utf-8`)
   ctx.body = createReadStream(join(__dirname, './templates/index.html'))
 })
+
 router.get('/css/:filename.css', async (ctx) => {
   const delayTime = Number(ctx.query.delay) || 0
   ctx.res.setHeader('content-type', `text/css; charset=utf-8`)
