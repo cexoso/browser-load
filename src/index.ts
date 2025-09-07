@@ -1,6 +1,29 @@
 import Koa from 'koa'
 import Router from 'koa-router'
+import dedent from 'ts-dedent'
+import { createReadStream } from 'fs'
+import { join } from 'path'
+const delay = (t: number) => new Promise((resolve) => setTimeout(resolve, t))
+
 const router = new Router()
-router.get('')
+router.get('/', (ctx) => {
+  ctx.res.setHeader('content-type', `text/html; charset=utf-8`)
+  ctx.body = createReadStream(join(__dirname, './templates/index.html'))
+})
+router.get('/css/style.css', async (ctx) => {
+  const delayTime = Number(ctx.query.delay) || 0
+  ctx.res.setHeader('content-type', `text/css; charset=utf-8`)
+  function response() {
+    ctx.body = dedent`
+      body {
+        color: red;
+      }
+    `
+  }
+  await delay(delayTime)
+  response()
+})
+
 const koa = new Koa()
 koa.use(router.routes())
+koa.listen(9999)

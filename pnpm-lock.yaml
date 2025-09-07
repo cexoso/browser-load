@@ -11,6 +11,9 @@ dependencies:
   koa-router:
     specifier: ^14.0.0
     version: 14.0.0
+  ts-dedent:
+    specifier: ^2.2.0
+    version: 2.2.0
 
 devDependencies:
   '@types/koa':
@@ -676,6 +679,11 @@ packages:
   /toidentifier@1.0.1:
     resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
     engines: {node: '>=0.6'}
+    dev: false
+
+  /ts-dedent@2.2.0:
+    resolution: {integrity: sha512-q5W7tVM71e2xjHZTlgfTDoPF/SmqKG5hddq9SzR49CH2hayqRKJtQ4mtRlSxKaJlR/+9rEM+mnBHf7I2/BQcpQ==}
+    engines: {node: '>=6.10'}
     dev: false
 
   /tsscmp@1.0.6:
