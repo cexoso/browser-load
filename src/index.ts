@@ -6,6 +6,32 @@ import { join } from 'path'
 const delay = (t: number) => new Promise((resolve) => setTimeout(resolve, t))
 
 const router = new Router()
+router.get('/multichunk-html', async (ctx) => {
+  ctx.res.statusCode = 200
+  ctx.res.setHeader('content-type', `text/html; charset=utf-8`)
+  ctx.respond = false
+  console.log('立即回传 html 的前半部分')
+  ctx.res.write(
+    dedent`
+      <!DOCTYPE html>
+      <html lang="en">
+        <head>
+          <script defer src="/script/1.js?delay=200"></script>
+    `
+  )
+  console.log('开始延时两秒')
+  await delay(2000)
+  console.log('回传 html 的后半部分')
+  ctx.res.end(
+    dedent`
+        </head>
+        <body>
+          hello
+        </body>
+      </html>
+    `
+  )
+})
 router.get('/:filename', (ctx) => {
   const htmlName = ctx.params.filename ?? 'index.html'
   ctx.res.setHeader('content-type', `text/html; charset=utf-8`)
