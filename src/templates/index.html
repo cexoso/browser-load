@@ -5,5 +5,12 @@
   </head>
   <body>
     hello
+    <script src="/script/1.js?delay=200"></script>
+    <script>
+      const script = document.createElement('script')
+      script.src = '/script/2.js?delay=200'
+      document.body.appendChild(script)
+    </script>
+    <link href="/css/after-body.css?delay=2500" rel="stylesheet" />
   </body>
 </html>

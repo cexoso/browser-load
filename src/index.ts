@@ -10,7 +10,7 @@ router.get('/', (ctx) => {
   ctx.res.setHeader('content-type', `text/html; charset=utf-8`)
   ctx.body = createReadStream(join(__dirname, './templates/index.html'))
 })
-router.get('/css/style.css', async (ctx) => {
+router.get('/css/:filename.css', async (ctx) => {
   const delayTime = Number(ctx.query.delay) || 0
   ctx.res.setHeader('content-type', `text/css; charset=utf-8`)
   function response() {
@@ -19,6 +19,16 @@ router.get('/css/style.css', async (ctx) => {
         color: red;
       }
     `
+  }
+  await delay(delayTime)
+  response()
+})
+
+router.get('/script/:filename.js', async (ctx) => {
+  const delayTime = Number(ctx.query.delay) || 0
+  ctx.res.setHeader('content-type', `text/javascript; charset=utf-8`)
+  function response() {
+    ctx.body = dedent`console.log('script ${ctx.params['filename']} load');`
   }
   await delay(delayTime)
   response()
