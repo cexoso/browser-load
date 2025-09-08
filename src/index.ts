@@ -3,7 +3,8 @@ import Router from 'koa-router'
 import dedent from 'ts-dedent'
 import { createReadStream } from 'fs'
 import { join } from 'path'
-const delay = (t: number) => new Promise((resolve) => setTimeout(resolve, t))
+import { delay } from './delay'
+import { LinkPreload } from './link-preload'
 
 const router = new Router()
 router.get('/multichunk-html', async (ctx) => {
@@ -32,6 +33,10 @@ router.get('/multichunk-html', async (ctx) => {
     `
   )
 })
+router.get('/favicon.ico', (ctx) => {
+  ctx.status = 404
+})
+router.get('/preload', LinkPreload)
 router.get('/:filename', (ctx) => {
   const htmlName = ctx.params.filename ?? 'index.html'
   ctx.res.setHeader('content-type', `text/html; charset=utf-8`)
